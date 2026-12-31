@@ -1,0 +1,211 @@
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AVERON | Deliveries</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <script src="js/api.js"></script>
+  <body class="averon-dashboard">
+    <aside class="sidebar">
+      <a href="index.html" class="sidebar-logo">
+        <svg viewBox="0 0 100 85" width="38" height="34"
+             xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="averonSidebarBlue" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#087bff"/>
+              <stop offset="100%" stop-color="#0035c5"/>
+            </linearGradient>
+          </defs>
+          <path d="M8 76 L35 17 Q39 7 50 7 H61 L83 45 H62 L52 27 L29 76 Z"
+                fill="url(#averonSidebarBlue)"/>
+          <path d="M5 76 Q31 49 76 40 L96 35 Q58 50 34 76 Z"
+                fill="#168cff"/>
+          <rect x="72" y="7" width="8" height="8" rx="1" fill="#168cff"/>
+          <rect x="83" y="0" width="7" height="7" rx="1" fill="#168cff"/>
+          <rect x="85" y="16" width="6" height="6" rx="1" fill="#168cff"/>
+        </svg>
+        <span>AVERON</span>
+      </a>
+
+      <div class="sidebar-label">WORKSPACE</div>
+
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="nav-link">
+          <span class="nav-icon">▦</span>
+          Overview
+        </a>
+
+        <a href="orders.html" class="nav-link">
+          <span class="nav-icon">▤</span>
+          Orders
+        </a>
+
+        <a href="payment.html" class="nav-link">
+          <span class="nav-icon">₦</span>
+          Payments
+        </a>
+
+        <a href="customers.html" class="nav-link">
+          <span class="nav-icon">♙</span>
+          Customers
+        </a>
+
+        <a href="deliveries.html" class="nav-link active" aria-current="page">
+          <span class="nav-icon">⇢</span>
+          Deliveries
+        </a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-label">GENERAL</div>
+
+        <a href="settings.html" class="nav-link">
+          <span class="nav-icon">⚙</span>
+          Settings
+        </a>
+
+        <div class="sidebar-profile">
+          <div class="profile-avatar">A</div>
+          <div>
+            <strong>Business Account</strong>
+            <small>AVERON Workspace</small>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="dashboard-main">
+      <header class="topbar">
+        <div>
+          <p class="topbar-label">WORKSPACE / DELIVERIES</p>
+          <h2>Delivery Management</h2>
+        </div>
+
+        <a href="orders.html" class="topbar-button"> View Orders </a>
+      </header>
+
+      <div class="dashboard-content">
+        <section class="welcome-section">
+          <div>
+            <p class="eyebrow">ORDER FULFILMENT</p>
+            <h1>Delivery Management</h1>
+            <p>Track fulfilment progress and keep every delivery moving.</p>
+          </div>
+
+          <div class="welcome-mark">
+            <svg viewBox="0 0 100 85" width="70" height="60"
+                 xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="averonBlue" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#087bff"/>
+                  <stop offset="100%" stop-color="#0035c5"/>
+                </linearGradient>
+              </defs>
+
+              <path d="M8 76 L35 17 Q39 7 50 7 H61
+                       L83 45 H62 L52 27 L29 76 Z"
+                    fill="url(#averonBlue)"/>
+
+              <path d="M5 76 Q31 49 76 40 L96 35
+                       Q58 50 34 76 Z"
+                    fill="#168cff"/>
+
+              <rect x="72" y="7" width="8" height="8" rx="1" fill="#168cff"/>
+              <rect x="83" y="0" width="7" height="7" rx="1" fill="#168cff"/>
+              <rect x="85" y="16" width="6" height="6" rx="1" fill="#168cff"/>
+            </svg>
+          </div>
+        </section>
+
+        <section class="stats-grid delivery-stats">
+          <div class="stat-card">
+            <div class="stat-top">
+              <span>Total Deliveries</span>
+              <span class="stat-icon blue">⇢</span>
+            </div>
+            <h2 id="totalDeliveries">0</h2>
+            <p>All recorded deliveries</p>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-top">
+              <span>Processing</span>
+              <span class="stat-icon orange">◷</span>
+            </div>
+            <h2 id="processingDeliveries">0</h2>
+            <p>Being prepared</p>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-top">
+              <span>Dispatched</span>
+              <span class="stat-icon purple">➜</span>
+            </div>
+            <h2 id="dispatchedDeliveries">0</h2>
+            <p>On the way</p>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-top">
+              <span>Delivered</span>
+              <span class="stat-icon green">✓</span>
+            </div>
+            <h2 id="completedDeliveries">0</h2>
+            <p>Successfully completed</p>
+          </div>
+        </section>
+
+        <section class="content-section delivery-records">
+          <div class="section-heading">
+            <div>
+              <h2>Delivery Records</h2>
+              <p>Search, filter and open a delivery to manage it.</p>
+            </div>
+
+            <span id="deliveryCount" class="subtle-count">Loading…</span>
+          </div>
+
+          <div class="transactions">
+            <div class="delivery-toolbar">
+              <div class="form-group">
+                <label for="deliverySearch">Search Deliveries</label>
+                <input
+                  type="search"
+                  id="deliverySearch"
+                  placeholder="Tracking number, order or recipient…"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="statusFilter">Delivery Status</label>
+                <select id="statusFilter">
+                  <option value="All">All statuses</option>
+                  <option value="Processing">Processing</option>
+                  <option value="Ready for Dispatch">Ready for Dispatch</option>
+                  <option value="Dispatched">Dispatched</option>
+                  <option value="Delivered">Delivered</option>
+                  <option value="Cancelled">Cancelled</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="deliveriesList" aria-live="polite">
+              <p class="loading-message">Loading deliveries…</p>
+            </div>
+          </div>
+        </section>
+
+        <footer class="dashboard-footer">
+          <span>© 2026 AVERON. All rights reserved.</span>
+          <span>Business operations, simplified.</span>
+        </footer>
+      </div>
+    </main>
+
+    <script src="js/deliveries.js"></script>
+    <script src="js/theme.js"></script>
+  </body>
+</html>
