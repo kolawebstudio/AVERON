@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AVERON | Business Dashboard</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <script src="js/api.js"></script>
+  <body class="averon-dashboard">
+    <aside class="sidebar">
+      
+<a href="index.html" class="sidebar-logo">
+  <svg viewBox="0 0 100 85" width="38" height="34"
+       xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="averonSidebarBlue" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#087bff"/>
+        <stop offset="100%" stop-color="#0035c5"/>
+      </linearGradient>
+    </defs>
+    <path d="M8 76 L35 17 Q39 7 50 7 H61 L83 45 H62 L52 27 L29 76 Z"
+          fill="url(#averonSidebarBlue)"/>
+    <path d="M5 76 Q31 49 76 40 L96 35 Q58 50 34 76 Z"
+          fill="#168cff"/>
+    <rect x="72" y="7" width="8" height="8" rx="1" fill="#168cff"/>
+    <rect x="83" y="0" width="7" height="7" rx="1" fill="#168cff"/>
+    <rect x="85" y="16" width="6" height="6" rx="1" fill="#168cff"/>
+  </svg>
+  <span>AVERON</span>
+</a>
+
+
+      <div class="sidebar-label">WORKSPACE</div>
+
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="nav-link active">
+          <span class="nav-icon">▦</span>
+          Overview
+        </a>
+
+        <a href="orders.html" class="nav-link">
+          <span class="nav-icon">▤</span>
+          Orders
+        </a>
+
+        <a href="payment.html" class="nav-link">
+          <span class="nav-icon">₦</span>
+          Payments
+        </a>
+
+        <a href="customers.html" class="nav-link">
+          <span class="nav-icon">♙</span>
+          Customers
+        </a>
+
+        <a href="deliveries.html" class="nav-link">
+          <span class="nav-icon">⇢</span>
+          Deliveries
+        </a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-label">GENERAL</div>
+        <a href="settings.html" class="nav-link">
+          <span class="nav-icon">⚙</span>
+          Settings
+        </a>
+
+        <div class="sidebar-profile">
+          <div class="profile-avatar">A</div>
+          <div>
+            <strong>Business Account</strong>
+            <small>AVERON Workspace</small>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="dashboard-main">
+      <header class="topbar">
+        <div>
+          <p class="topbar-label">WORKSPACE / OVERVIEW</p>
+          <h2>Business Dashboard</h2>
+        </div>
+
+        <a href="orders.html" class="topbar-button">+ Create New Order</a>
+      </header>
+
+      <div class="dashboard-content">
+        <section class="welcome-section">
+          <div>
+            <p class="eyebrow">YOUR BUSINESS AT A GLANCE</p>
+            <h1>Welcome back.</h1>
+            <p>Here's what's happening with your business today.</p>
+          </div>
+         <div class="welcome-mark">
+    <svg viewBox="0 0 100 85" width="70" height="60"
+         xmlns="http://www.w3.org/2000/svg">
+        <defs>
+            <linearGradient id="averonBlue" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#087bff"/>
+                <stop offset="100%" stop-color="#0035c5"/>
+            </linearGradient>
+        </defs>
+
+        <path d="M8 76 L35 17 Q39 7 50 7 H61
+                 L83 45 H62 L52 27 L29 76 Z"
+              fill="url(#averonBlue)"/>
+
+        <path d="M5 76 Q31 49 76 40 L96 35
+                 Q58 50 34 76 Z"
+              fill="#168cff"/>
+
+        <rect x="72" y="7" width="8" height="8" rx="1" fill="#168cff"/>
+        <rect x="83" y="0" width="7" height="7" rx="1" fill="#168cff"/>
+        <rect x="85" y="16" width="6" height="6" rx="1" fill="#168cff"/>
+    </svg>
+</div>
+        </section>
+
+        <section class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-top">
+              <span>Total Sales</span>
+              <span class="stat-icon blue">₦</span>
+            </div>
+            <h2 id="totalSales">₦0.00</h2>
+            <p>Recorded payments received</p>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-top">
+              <span>Outstanding Payments</span>
+              <span class="stat-icon orange">◷</span>
+            </div>
+            <h2 id="outstandingPayments">₦0.00</h2>
+            <p>Money customers still owe</p>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-top">
+              <span>Total Orders</span>
+              <span class="stat-icon purple">▤</span>
+            </div>
+            <h2 id="totalOrders">0</h2>
+            <p>All orders created</p>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-top">
+              <span>Pending Orders</span>
+              <span class="stat-icon green">◷</span>
+            </div>
+            <h2 id="pendingOrders">0</h2>
+            <p>Orders awaiting full payment</p>
+          </div>
+        </section>
+
+        <section class="content-section">
+          <div class="section-heading">
+            <div>
+              <h2>Quick Actions</h2>
+              <p>Shortcuts to your most-used tools.</p>
+            </div>
+          </div>
+
+          <div class="quick-actions">
+            <a href="orders.html" class="action-card">
+              <div class="action-icon blue">＋</div>
+              <div>
+                <h3>Create an Order</h3>
+                <p>Record a new customer order.</p>
+              </div>
+              <span class="action-arrow">→</span>
+            </a>
+
+            <a href="payment.html" class="action-card">
+              <div class="action-icon purple">₦</div>
+              <div>
+                <h3>View Payments</h3>
+                <p>Monitor your payment records.</p>
+              </div>
+              <span class="action-arrow">→</span>
+            </a>
+
+            <a href="customers.html" class="action-card">
+              <div class="action-icon green">♙</div>
+              <div>
+                <h3>Manage Customers</h3>
+                <p>View your customer information.</p>
+              </div>
+              <span class="action-arrow">→</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="content-section">
+          <div class="section-heading">
+            <div>
+              <h2>Recent Orders</h2>
+              <p>Keep track of your latest customer orders.</p>
+            </div>
+            <a href="orders.html" class="view-link">View all orders →</a>
+          </div>
+
+          <div id="recentOrders" class="data-panel">
+            <p class="loading-text">Loading orders...</p>
+          </div>
+        </section>
+
+        <section class="content-section">
+          <div class="section-heading">
+            <div>
+              <h2>Recent Payments</h2>
+              <p>Review your latest payment activity.</p>
+            </div>
+            <a href="payment.html" class="view-link">View all payments →</a>
+          </div>
+
+          <div id="recentPayments" class="data-panel">
+            <p class="loading-text">Loading payments...</p>
+          </div>
+        </section>
+
+        <footer class="dashboard-footer">
+          <span>© 2026 AVERON. All rights reserved.</span>
+          <span>Business operations, simplified.</span>
+        </footer>
+      </div>
+    </main>
+
+    <script src="js/dashboard.js"></script>
+    <script src="js/theme.js"></script>
+  </body>
+</html>

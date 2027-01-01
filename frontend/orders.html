@@ -1,0 +1,203 @@
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AVERON | Orders</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <script src="js/api.js"></script>
+  <body class="averon-dashboard">
+    <aside class="sidebar">
+      <a href="index.html" class="sidebar-logo">
+        <svg viewBox="0 0 100 85" width="38" height="34"
+             xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="averonSidebarBlue" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#087bff"/>
+              <stop offset="100%" stop-color="#0035c5"/>
+            </linearGradient>
+          </defs>
+          <path d="M8 76 L35 17 Q39 7 50 7 H61 L83 45 H62 L52 27 L29 76 Z"
+                fill="url(#averonSidebarBlue)"/>
+          <path d="M5 76 Q31 49 76 40 L96 35 Q58 50 34 76 Z"
+                fill="#168cff"/>
+          <rect x="72" y="7" width="8" height="8" rx="1" fill="#168cff"/>
+          <rect x="83" y="0" width="7" height="7" rx="1" fill="#168cff"/>
+          <rect x="85" y="16" width="6" height="6" rx="1" fill="#168cff"/>
+        </svg>
+        <span>AVERON</span>
+      </a>
+
+      <div class="sidebar-label">WORKSPACE</div>
+
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="nav-link">
+          <span class="nav-icon">▦</span>
+          Overview
+        </a>
+
+        <a href="orders.html" class="nav-link active">
+          <span class="nav-icon">▤</span>
+          Orders
+        </a>
+
+        <a href="payment.html" class="nav-link">
+          <span class="nav-icon">₦</span>
+          Payments
+        </a>
+
+        <a href="customers.html" class="nav-link">
+          <span class="nav-icon">♙</span>
+          Customers
+        </a>
+
+        <a href="deliveries.html" class="nav-link">
+          <span class="nav-icon">⇢</span>
+          Deliveries
+        </a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-label">GENERAL</div>
+
+        <a href="settings.html" class="nav-link">
+          <span class="nav-icon">⚙</span>
+          Settings
+        </a>
+
+        <div class="sidebar-profile">
+          <div class="profile-avatar">A</div>
+          <div>
+            <strong>Business Account</strong>
+            <small>AVERON Workspace</small>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="dashboard-main">
+      <header class="topbar">
+        <div>
+          <p class="topbar-label">WORKSPACE / ORDERS</p>
+          <h2>Order Management</h2>
+        </div>
+
+        <a href="#orderForm" class="topbar-button"> + Create New Order </a>
+      </header>
+
+      <div class="dashboard-content">
+        <section class="welcome-section">
+          <div>
+            <p class="eyebrow">ORDER MANAGEMENT</p>
+            <h1>Your Orders</h1>
+            <p>Create and track customer orders from one place.</p>
+          </div>
+
+          <div class="welcome-mark">
+            <svg viewBox="0 0 100 85" width="70" height="60"
+                 xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="averonBlue" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#087bff"/>
+                  <stop offset="100%" stop-color="#0035c5"/>
+                </linearGradient>
+              </defs>
+
+              <path d="M8 76 L35 17 Q39 7 50 7 H61
+                       L83 45 H62 L52 27 L29 76 Z"
+                    fill="url(#averonBlue)"/>
+
+              <path d="M5 76 Q31 49 76 40 L96 35
+                       Q58 50 34 76 Z"
+                    fill="#168cff"/>
+
+              <rect x="72" y="7" width="8" height="8" rx="1" fill="#168cff"/>
+              <rect x="83" y="0" width="7" height="7" rx="1" fill="#168cff"/>
+              <rect x="85" y="16" width="6" height="6" rx="1" fill="#168cff"/>
+            </svg>
+          </div>
+        </section>
+
+        <section class="content-section">
+          <div class="section-heading">
+            <div>
+              <h2>Create New Order</h2>
+              <p>Enter your customer's details to record a new order.</p>
+            </div>
+          </div>
+
+          <div class="transactions">
+            <form id="orderForm">
+              <label for="customerName">Customer Name</label>
+              <input
+                type="text"
+                id="customerName"
+                placeholder="Enter customer name"
+                required
+              />
+
+              <label for="customerEmail">Customer Email</label>
+              <input
+                type="email"
+                id="customerEmail"
+                placeholder="Enter customer email"
+              />
+
+              <label for="customerPhone">Customer Phone</label>
+              <input
+                type="tel"
+                id="customerPhone"
+                placeholder="Enter phone number"
+              />
+
+              <label for="orderDescription">
+                What is the customer buying?
+              </label>
+              <input
+                type="text"
+                id="orderDescription"
+                placeholder="e.g. Two pairs of shoes"
+                required
+              />
+
+              <label for="orderAmount">Order Amount (₦)</label>
+              <input
+                type="number"
+                id="orderAmount"
+                placeholder="Enter amount"
+                min="1"
+                required
+              />
+
+              <button type="submit" class="primary-button">Create Order</button>
+            </form>
+          </div>
+        </section>
+
+        <section class="content-section">
+          <div class="section-heading">
+            <div>
+              <h2>All Orders</h2>
+              <p>View and manage orders created by your business.</p>
+            </div>
+          </div>
+
+          <div id="ordersList" class="empty-state">
+            <h3>No orders yet</h3>
+            <p>Your created orders will appear here.</p>
+          </div>
+        </section>
+
+        <footer class="dashboard-footer">
+          <span>© 2026 AVERON. All rights reserved.</span>
+          <span>Business operations, simplified.</span>
+        </footer>
+      </div>
+    </main>
+
+    <script src="js/orders.js"></script>
+    <script src="js/theme.js"></script>
+  </body>
+</html>
