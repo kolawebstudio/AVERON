@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AVERON | Track a delivery</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="public-tracking-body">
+    <header class="navbar">
+      <a href="index.html" class="logo">AVERON<span>.</span></a>
+      <nav><a href="index.html">Home</a></nav>
+    </header>
+    <main class="tracking-page">
+      <section class="tracking-intro">
+        <p class="eyebrow">AVERON DELIVERY TRACKING</p>
+        <h1>Track your delivery.</h1>
+        <p>
+          Enter the tracking number provided by the seller to view the latest
+          delivery status.
+        </p>
+        <form id="trackingForm" class="tracking-search-form">
+          <label for="trackingNumber">Tracking number</label>
+          <div class="tracking-search-row">
+            <input
+              id="trackingNumber"
+              name="tracking"
+              maxlength="50"
+              required
+              placeholder="e.g. AVD-XXXXXXXXXX"
+            />
+            <button type="submit" class="primary-button" id="trackButton">
+              Track
+            </button>
+          </div>
+        </form>
+      </section>
+      <section id="trackingResult" class="tracking-result" aria-live="polite">
+        <div class="empty-state">
+          <h3>Your delivery updates will appear here</h3>
+          <p>
+            Tracking information is available once a delivery has been created.
+          </p>
+        </div>
+      </section>
+    </main>
+    <script src="js/tracking.js"></script>
+  </body>
+</html>
